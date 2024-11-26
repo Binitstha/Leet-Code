@@ -1,9 +1,4 @@
-# Ignore all .exe files
-*.exe
+*
 
-# Other common C++ build files to ignore
-*.out
-*.o
-*.obj
-*.a
-*.log
+!*.cpp
+!.gitignore
