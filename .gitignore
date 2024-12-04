@@ -2,5 +2,8 @@
 
 !*.cpp
 !.gitignore
+!Easy
+!Hard
+!Medium
 
 tempCodeRunnerFile.cpp
