@@ -1,6 +1,7 @@
 *
 
 !*.cpp
+!*.java
 !.gitignore
 !Easy
 !Hard
