@@ -79,4 +79,4 @@ public class countVowel {
             System.out.println(output[i]);
         }
     }
-}
+} 
