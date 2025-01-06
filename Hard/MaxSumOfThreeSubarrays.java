@@ -21,71 +21,38 @@ package Hard;
 //*      1 <= nums.length <= 2 * 104
 //*      1 <= nums[i] < 216
 //*      1 <= k <= floor(nums.length / 3)
+
 class Solution {
     public int[] maxSumOfThreeSubarrays(int[] nums, int k) {
-        int n = nums.length;
-
-        // Calculate the window sum for each possible subarray of length k
-        int[] windowsum = new int[n - k + 1];
-        int sum = 0;
-
-        // Calculate window sums of length k
-        for (int i = 0; i < n; i++) {
-            sum += nums[i];
-            if (i >= k - 1) {
-                windowsum[i - k + 1] = sum;
-                sum -= nums[i - k + 1];
-            }
+        int[] res = new int[3];
+        int[] psum = new int[nums.length + 1];
+        for (int i = 1; i < psum.length; i++) {
+            psum[i] += psum[i - 1] + nums[i - 1];
         }
 
-        // Left array: Store the index of the maximum sum subarray from the left to the current index
-        int[] left = new int[windowsum.length];
-        int bestLeft = 0;
-        for (int i = 0; i < windowsum.length; i++) {
-            if (windowsum[i] > windowsum[bestLeft]) {
-                bestLeft = i;
+        int s1 = 0, s12 = 0, s123 = 0;
+        int i11 = -1, i21 = -1, i22 = -1;
+        for (int i = 0; i <= nums.length - 3 * k; i++) { // start of 1st arr
+
+            if (s1 < psum[i + k] - psum[i]) {
+                s1 = psum[i + k] - psum[i];
+                i11 = i;
             }
-            left[i] = bestLeft;
-        }
 
-        // Right array: Store the index of the maximum sum subarray from the right to the current index
-        int[] right = new int[windowsum.length];
-        int bestRight = windowsum.length - 1;
-        for (int i = windowsum.length - 1; i >= 0; i--) {
-            if (windowsum[i] >= windowsum[bestRight]) { // Use >= to prefer rightmost one in case of tie
-                bestRight = i;
+            if (s1 + psum[i + 2 * k] - psum[i + k] > s12) {
+                s12 = s1 + psum[i + 2 * k] - psum[i + k];
+                i21 = i11;
+                i22 = i + k;
             }
-            right[i] = bestRight;
-        }
 
-        // Now find the best combination of three subarrays
-        int[] result = new int[3];
-        int maxSum = 0;
-
-        // Iterate over the middle subarray index `i` and calculate the total sum of the three subarrays
-        for (int i = k; i <= windowsum.length - k; i++) {
-            // Adjust the right index to avoid out of bounds access
-            int r = (i + k < windowsum.length) ? right[i + k] : windowsum.length - 1;
-            
-            int l = left[i - 1]; // Best left index for the subarray before `i`
-
-            int totalSum = windowsum[l] + windowsum[i] + windowsum[r];
-
-            // Print intermediate results for debugging
-            System.out.println("Checking middle subarray at index: " + i);
-            System.out.println("Left index: " + l + ", Right index: " + r);
-            System.out.println("Total sum: " + totalSum);
-
-            // Update result if a higher sum is found or if it's the same but lexicographically smaller
-            if (totalSum > maxSum || (totalSum == maxSum && (l < result[0] || (l == result[0] && i < result[1])))) {
-                maxSum = totalSum;
-                result[0] = l;
-                result[1] = i;
-                result[2] = r;
+            if (s12 + psum[i + 3 * k] - psum[i + 2 * k] > s123) {
+                s123 = s12 + psum[i + 3 * k] - psum[i + 2 * k];
+                res[0] = i21;
+                res[1] = i22;
+                res[2] = i + 2 * k;
             }
         }
-
-        return result;
+        return res;
     }
 }
 
