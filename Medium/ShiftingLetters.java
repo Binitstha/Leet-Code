@@ -33,6 +33,7 @@ class Solution {
             int direction = shift[2];
             int change = direction == 1 ? 1 : -1;
 
+            System.out.println(change);
             shiftChange[start] += change;
             shiftChange[end + 1] -= change;
         }
