@@ -1,3 +1,4 @@
+package Medium;
 //! Medium 
 
 //* The count-and-say sequence is a sequence of digit strings defined by the recursive formula:
@@ -32,19 +33,44 @@
 
 //* This is the base case.
 
+//! 1   11  21  1211
+
 class Solution {
-    public String countAndSay(int n, String result) {
-        if (n == 0) {
+    public String countAndSay(int n) {
+        String result = "1";
+        if (n == 1) {
             return result;
         }
 
+        while (n > 1) {
+            result = runLengthEncoding(result);
+            n--;
+        }
         return result;
+    }
+
+    private String runLengthEncoding(String value) {
+        StringBuilder result = new StringBuilder();
+        int count = 1;
+
+        for (int i = 1; i < value.length(); i++) {
+            if (value.charAt(i) == value.charAt(i - 1)) {
+                count++;
+            } else {
+                result.append(count).append(value.charAt(i - 1));
+                count = 1;
+            }
+        }
+
+        result.append(count).append(value.charAt(value.length() - 1));
+
+        return result.toString();
     }
 }
 
 public class CountAndSay {
     public static void main(String[] args) {
         Solution s = new Solution();
-        System.out.println(s.countAndSay(4, ""));
+        System.out.println(s.countAndSay(4));
     }
 }
